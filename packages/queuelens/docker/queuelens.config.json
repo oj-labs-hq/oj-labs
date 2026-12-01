@@ -1,0 +1,26 @@
+{
+  "port": 9300,
+  "host": "0.0.0.0",
+  "apps": [{ "name": "default", "redisUrlEnv": "REDIS_URL", "prefix": "bull" }],
+  "payloads": "keys",
+  "metricsDatabaseUrlEnv": "QUEUELENS_METRICS_DATABASE_URL",
+  "alerts": {
+    "webhookUrlEnv": "QUEUELENS_ALERT_WEBHOOK",
+    "rules": [
+      {
+        "name": "failures",
+        "metric": "failed_count",
+        "threshold": 10,
+        "windowMinutes": 5,
+        "cooldownMinutes": 30
+      },
+      {
+        "name": "redis-down",
+        "metric": "backend_down",
+        "threshold": 0,
+        "windowMinutes": 1,
+        "cooldownMinutes": 10
+      }
+    ]
+  }
+}

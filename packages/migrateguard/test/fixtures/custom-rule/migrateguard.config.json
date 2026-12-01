@@ -1,0 +1,6 @@
+{
+  "dialect": "postgres",
+  "migrations": ["migrations/*.sql"],
+  "customRules": ["./rules/require-comment.mjs"],
+  "rules": { "MG025": "off" }
+}

@@ -1,0 +1,4 @@
+{
+  "dialect": "postgres",
+  "migrations": ["db/migrations/*.sql"]
+}

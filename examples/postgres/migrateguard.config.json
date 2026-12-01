@@ -1,0 +1,11 @@
+{
+  "dialect": "postgres",
+  "migrations": ["migrations/*.sql"],
+  "failOn": "error",
+  "environments": {
+    "production": {
+      "failOn": "warning",
+      "database": { "urlEnv": "DATABASE_URL", "required": true }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@oj-labs/shared",
+  "version": "0.1.0",
+  "description": "Small, dependency-light utilities shared by OJ Labs tools: errors, redaction and terminal formatting.",
+  "license": "MIT",
+  "author": "Samuel Ojo",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oj-labs/oj-labs.git",
+    "directory": "packages/shared"
+  }
+}

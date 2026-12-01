@@ -1,0 +1,8 @@
+dist
+coverage
+pnpm-lock.yaml
+.turbo
+.vitepress/cache
+.vitepress/dist
+packages/*/test/fixtures
+docs/assets

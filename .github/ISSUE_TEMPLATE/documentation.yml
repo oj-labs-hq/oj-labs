@@ -1,0 +1,19 @@
+name: Documentation issue
+description: Something in the docs is missing, unclear or wrong.
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      placeholder: "apps/docs/migrateguard/rules.md or a docs URL"
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+    validations: { required: true }
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or example

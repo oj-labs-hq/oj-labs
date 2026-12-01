@@ -1,0 +1,87 @@
+{
+  "name": "@oj-labs/migrateguard",
+  "version": "0.1.0",
+  "description": "Catch dangerous database migrations before they reach production. Static analysis for PostgreSQL, MySQL and SQLite migrations.",
+  "license": "MIT",
+  "author": "Samuel Ojo",
+  "type": "module",
+  "keywords": [
+    "migrations",
+    "database",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "lint",
+    "ci",
+    "schema",
+    "safety"
+  ],
+  "bin": {
+    "migrateguard": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js",
+      "require": "./dist/browser.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "vitest bench --run",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "tinyglobby": "^0.2.10",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "mysql2": "^3.11.0",
+    "pg": "^8.13.0"
+  },
+  "peerDependenciesMeta": {
+    "mysql2": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.15",
+    "@oj-labs/shared": "workspace:*",
+    "@types/pg": "^8.11.10",
+    "mysql2": "^3.11.5",
+    "pg": "^8.13.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oj-labs/oj-labs.git",
+    "directory": "packages/migrateguard"
+  }
+}

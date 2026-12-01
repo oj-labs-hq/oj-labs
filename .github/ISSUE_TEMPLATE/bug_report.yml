@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security vulnerabilities must not be reported here.** Use the repository's Security tab → "Report a vulnerability".
+        Remove secrets, tokens, connection strings and personal data from anything you paste.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        [PermissionKit, MigrateGuard, WebhookLab, QueueLens, Project Doctor, Documentation, Other]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "0.1.0"
+    validations: { required: true }
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact command or code and the full output.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A SQL file, config, or small repository that reproduces the problem.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Node 22.12, Windows 11, pnpm 9 / PostgreSQL 16 / BullMQ 5"

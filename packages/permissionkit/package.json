@@ -1,0 +1,81 @@
+{
+  "name": "@oj-labs/permissionkit",
+  "version": "0.1.0",
+  "description": "Framework-independent, deny-by-default authorization engine: RBAC, policies, conditions, tenancy and audit hooks.",
+  "license": "MIT",
+  "author": "Samuel Ojo",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "authorization",
+    "rbac",
+    "abac",
+    "permissions",
+    "access-control",
+    "express",
+    "fastify",
+    "nestjs"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./express": {
+      "types": "./dist/integrations/express.d.ts",
+      "import": "./dist/integrations/express.js",
+      "require": "./dist/integrations/express.cjs"
+    },
+    "./fastify": {
+      "types": "./dist/integrations/fastify.d.ts",
+      "import": "./dist/integrations/fastify.js",
+      "require": "./dist/integrations/fastify.cjs"
+    },
+    "./nestjs": {
+      "types": "./dist/integrations/nestjs.d.ts",
+      "import": "./dist/integrations/nestjs.js",
+      "require": "./dist/integrations/nestjs.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "vitest bench --run",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.15",
+    "@nestjs/common": "^10.4.15",
+    "@nestjs/core": "^10.4.15",
+    "@nestjs/platform-express": "^10.4.15",
+    "@nestjs/testing": "^10.4.15",
+    "express": "^4.21.2",
+    "@types/express": "^5.0.0",
+    "fastify": "^5.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oj-labs/oj-labs.git",
+    "directory": "packages/permissionkit"
+  }
+}

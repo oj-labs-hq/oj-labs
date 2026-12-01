@@ -1,0 +1,95 @@
+{
+  "name": "@oj-labs/queuelens",
+  "version": "0.1.0",
+  "description": "Self-hosted observability for background jobs: queues, workers, failures, retries and throughput for BullMQ.",
+  "license": "MIT",
+  "author": "Samuel Ojo",
+  "type": "module",
+  "keywords": [
+    "bullmq",
+    "redis",
+    "queues",
+    "jobs",
+    "workers",
+    "observability",
+    "dashboard",
+    "monitoring"
+  ],
+  "bin": {
+    "queuelens": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "vite build --config dashboard/vite.config.ts && tsup",
+    "dev:dashboard": "vite --config dashboard/vite.config.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p dashboard/tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "bullmq": "^5.0.0",
+    "ioredis": "^5.4.0",
+    "pg": "^8.13.0"
+  },
+  "peerDependenciesMeta": {
+    "bullmq": {
+      "optional": true
+    },
+    "ioredis": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.15",
+    "@oj-labs/shared": "workspace:*",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "bullmq": "^5.34.4",
+    "ioredis": "^5.4.2",
+    "pg": "^8.13.1",
+    "playwright-core": "^1.49.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oj-labs/oj-labs.git",
+    "directory": "packages/queuelens"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@oj-labs/example-nextjs",
+  "private": true,
+  "type": "module",
+  "description": "Next.js App Router route handler that verifies Stripe-style webhook signatures with @oj-labs/webhooklab/signatures.",
+  "scripts": {
+    "dev": "next dev",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@oj-labs/webhooklab": "workspace:*"
+  }
+}

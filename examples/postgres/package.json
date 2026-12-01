@@ -1,0 +1,16 @@
+{
+  "name": "@oj-labs/example-postgres",
+  "private": true,
+  "type": "module",
+  "description": "PostgreSQL migrations checked by MigrateGuard, including a live read-only schema inspection.",
+  "scripts": {
+    "check": "migrateguard check",
+    "check:production": "migrateguard check --environment production",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.15",
+    "@oj-labs/migrateguard": "workspace:*",
+    "pg": "^8.13.1"
+  }
+}

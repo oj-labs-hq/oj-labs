@@ -1,0 +1,19 @@
+{
+  "name": "@oj-labs/example-queue-integration",
+  "private": true,
+  "type": "module",
+  "description": "BullMQ producer and worker observed by QueueLens.",
+  "scripts": {
+    "producer": "tsx src/producer.ts",
+    "worker": "tsx src/worker.ts",
+    "queuelens": "queuelens start --redis redis://localhost:6379 --queues emails,reports",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@oj-labs/queuelens": "workspace:*",
+    "bullmq": "^5.34.4"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}

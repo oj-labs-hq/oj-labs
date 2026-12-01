@@ -1,0 +1,17 @@
+{
+  "name": "@oj-labs/example-fastify",
+  "private": true,
+  "type": "module",
+  "description": "Multi-tenant Fastify API using PermissionKit with tenant isolation and ownership policies.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@oj-labs/permissionkit": "workspace:*",
+    "fastify": "^5.2.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.5/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@oj-labs/docs",
+    "@oj-labs/playground",
+    "@oj-labs/example-express",
+    "@oj-labs/example-fastify",
+    "@oj-labs/example-nestjs",
+    "@oj-labs/example-nextjs",
+    "@oj-labs/example-postgres",
+    "@oj-labs/example-mysql",
+    "@oj-labs/example-queue-integration"
+  ]
+}

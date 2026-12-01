@@ -1,0 +1,67 @@
+{
+  "name": "@oj-labs/project-doctor",
+  "version": "0.1.0",
+  "description": "Diagnose project health before you ship: dependencies, environment variables, secrets, TypeScript, Docker, CI and deployment readiness.",
+  "license": "MIT",
+  "author": "Samuel Ojo",
+  "type": "module",
+  "keywords": [
+    "diagnostics",
+    "health",
+    "lint",
+    "env",
+    "secrets",
+    "dependencies",
+    "cli",
+    "devops"
+  ],
+  "bin": {
+    "project-doctor": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "vitest bench --run",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "semver": "^7.6.3",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@oj-labs/shared": "workspace:*",
+    "@types/semver": "^7.5.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oj-labs/oj-labs.git",
+    "directory": "packages/project-doctor"
+  }
+}

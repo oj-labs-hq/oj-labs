@@ -1,0 +1,19 @@
+{
+  "name": "@oj-labs/example-express",
+  "private": true,
+  "type": "module",
+  "description": "Express API protected by PermissionKit, receiving signed webhooks verified with WebhookLab's signature helpers.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@oj-labs/permissionkit": "workspace:*",
+    "@oj-labs/webhooklab": "workspace:*",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "tsx": "^4.19.2"
+  }
+}

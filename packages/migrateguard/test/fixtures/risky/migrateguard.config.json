@@ -1,0 +1,12 @@
+{
+  "dialect": "postgres",
+  "migrations": ["migrations/*.sql"],
+  "failOn": "error",
+  "rules": {
+    "MG025": "off"
+  },
+  "environments": {
+    "production": { "failOn": "warning" },
+    "lenient": { "failOn": "critical", "rules": { "MG001": "warning" } }
+  }
+}

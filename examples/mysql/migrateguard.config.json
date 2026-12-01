@@ -1,0 +1,5 @@
+{
+  "dialect": "mysql",
+  "migrations": ["migrations/*.sql"],
+  "failOn": "error"
+}

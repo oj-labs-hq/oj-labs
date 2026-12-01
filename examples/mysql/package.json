@@ -1,0 +1,14 @@
+{
+  "name": "@oj-labs/example-mysql",
+  "private": true,
+  "type": "module",
+  "description": "MySQL migrations checked by MigrateGuard.",
+  "scripts": {
+    "check": "migrateguard check",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@oj-labs/migrateguard": "workspace:*",
+    "mysql2": "^3.11.5"
+  }
+}
