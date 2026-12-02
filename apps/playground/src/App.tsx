@@ -344,17 +344,7 @@ export function App() {
     <>
       <header className="top">
         <div className="brand">
-          <svg className="logo" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="7" fill="#0f766e" />
-            <circle cx="12" cy="16" r="5.2" fill="none" stroke="#fff" strokeWidth="2.6" />
-            <path
-              d="M21.5 10.5v8.2a3.3 3.3 0 0 1-5.6 2.4"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-            />
-          </svg>
+          <img className="logo" src="icon.svg" alt="" width="22" height="22" />
           OJ Labs Playground <small>runs entirely in your browser</small>
         </div>
         <div className="seg" role="tablist">

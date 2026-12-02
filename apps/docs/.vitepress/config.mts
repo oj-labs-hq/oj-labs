@@ -21,9 +21,9 @@ export default defineConfig({
   description: "Tools that make developers more productive.",
   cleanUrls: true,
   lastUpdated: true,
-  head: [["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]],
+  head: [["link", { rel: "icon", href: "/icon.svg", type: "image/svg+xml" }]],
   themeConfig: {
-    logo: "/logo.svg",
+    logo: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "OJ Labs" },
     nav: [
       { text: "Get started", link: "/getting-started" },
       {

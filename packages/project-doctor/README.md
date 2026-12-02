@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oj-labs-hq/oj-labs/main/docs/assets/brand/oj-labs-mark-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/oj-labs-hq/oj-labs/main/docs/assets/brand/oj-labs-mark.svg" width="56" alt="OJ Labs" />
+  </picture>
+</p>
+
 # Project Doctor
 
 **Diagnose a project's health before you ship it.** Project Doctor detects your stack (Node.js, TypeScript, React, Next.js, Vue, Nuxt, Angular, NestJS, Express, Fastify, Python, Django, FastAPI, PHP, Laravel, Go, Docker, PostgreSQL, MySQL…) and checks dependencies, environment variables, secrets, TypeScript, linting, git, Docker, CI/CD, build and deployment configuration.

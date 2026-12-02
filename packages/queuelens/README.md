@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oj-labs-hq/oj-labs/main/docs/assets/brand/oj-labs-mark-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/oj-labs-hq/oj-labs/main/docs/assets/brand/oj-labs-mark.svg" width="56" alt="OJ Labs" />
+  </picture>
+</p>
+
 # QueueLens
 
 **Self-hosted observability for background jobs.** See queues, workers, waiting/active/delayed/failed/completed jobs, processing times and failure rates for BullMQ on Redis; retry, promote and remove jobs; get alerts when things go wrong.

@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="64" height="64" alt="OJ Labs logo" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/oj-labs-mark-on-dark.svg" />
+  <img src="docs/assets/brand/oj-labs-mark.svg" width="104" alt="OJ Labs logo" />
+</picture>
 
 # OJ Labs
 

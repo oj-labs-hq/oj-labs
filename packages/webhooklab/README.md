@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oj-labs-hq/oj-labs/main/docs/assets/brand/oj-labs-mark-on-dark.svg" />
+    <img src="https://raw.githubusercontent.com/oj-labs-hq/oj-labs/main/docs/assets/brand/oj-labs-mark.svg" width="56" alt="OJ Labs" />
+  </picture>
+</p>
+
 # WebhookLab
 
 **Local-first webhook debugging.** Capture webhooks from Stripe, Paystack, GitHub, Shopify, Slack or your own services; inspect headers and payloads; forward them to your app; replay them byte for byte; verify and generate signatures. No account and no cloud relay.

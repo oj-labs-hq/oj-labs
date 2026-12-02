@@ -167,7 +167,8 @@ export function formatHtml(report: Report): string {
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width:960px; margin:0 auto; padding:40px 16px 64px; }
   header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:24px; }
-  .brand { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .brand { display:flex; align-items:center; gap:8px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .brand .mark { width:22px; height:auto; fill:var(--accent); flex:none; }
   h1 { margin:4px 0 6px; font-size:28px; }
   .meta { color:var(--muted); font-size:14px; }
   .score { text-align:right; }
@@ -193,7 +194,7 @@ export function formatHtml(report: Report): string {
 <main>
   <header>
     <div>
-      <div class="brand">OJ Labs · Project Doctor</div>
+      <div class="brand"><svg class="mark" viewBox="330 183 825 630" aria-hidden="true"><path d="M628 789.7A293 293 0 1 1 930 553L656 768V648.4A160 160 0 1 0 628 648.4Z"/><path d="M956 203H1135V538A255 255 0 0 1 880 793H669.4L932.4 586.5Q956 568 956 538Z"/></svg>OJ Labs · Project Doctor</div>
       <h1>${esc(report.detection.name)}</h1>
       <div class="meta">${esc(stack)}${report.detection.packageManager ? ` · ${esc(report.detection.packageManager)}` : ""}</div>
     </div>

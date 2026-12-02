@@ -4,6 +4,10 @@ hero:
   name: OJ Labs
   text: Tools that make developers more productive.
   tagline: Open-source utilities, SDKs and infrastructure for modern software engineering. Local-first, tested, and honest about their limits.
+  image:
+    light: /logo.svg
+    dark: /logo-dark.svg
+    alt: OJ Labs
   actions:
     - theme: brand
       text: Get started

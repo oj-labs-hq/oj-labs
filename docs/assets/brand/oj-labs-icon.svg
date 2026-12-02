@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="OJ Labs">
+  <title>OJ Labs</title>
+  <rect width="512" height="512" rx="112" fill="#0F766E"/>
+  <g fill="#FFFFFF" transform="translate(256 256) scale(0.4076) translate(-742.5 -498)">
+    <path d="M628 789.7A293 293 0 1 1 930 553L656 768V648.4A160 160 0 1 0 628 648.4Z"/>
+    <path d="M956 203H1135V538A255 255 0 0 1 880 793H669.4L932.4 586.5Q956 568 956 538Z"/>
+  </g>
+</svg>
