@@ -70,7 +70,7 @@
     }
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.2.15",
+    "@electric-sql/pglite": "^0.6.1",
     "@oj-labs/shared": "workspace:*",
     "@types/pg": "^8.11.10",
     "mysql2": "^3.11.5",
