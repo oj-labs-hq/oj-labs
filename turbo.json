@@ -3,7 +3,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".vitepress/dist/**"]
+      "outputs": ["dist/**", ".vitepress/dist/**"],
+      "env": ["PLAYGROUND_BASE", "DOCS_BASE", "PLAYGROUND_URL"]
     },
     "typecheck": {
       "dependsOn": ["^build"],
