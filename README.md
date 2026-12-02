@@ -137,7 +137,7 @@ All screenshots are captured from the running tools by [`scripts/screenshots/cap
 
 ## Installation
 
-**Requirements:** Node.js 20.11+ (22 recommended), pnpm 9 for development.
+**Requirements:** Node.js 22+ (24 recommended), pnpm 9 for development.
 
 ```bash
 git clone https://github.com/oj-labs-hq/oj-labs.git
@@ -201,7 +201,7 @@ More in [Architecture](apps/docs/architecture.md).
 
 ## Technology
 
-TypeScript (strict) · Node.js 20+ · pnpm workspaces · Turborepo · tsup · Vitest · React + Vite (dashboards and playground) · VitePress (docs) · Commander · Zod · ws · BullMQ · PGlite and `node:sqlite` for real-database tests · GitHub Actions · Changesets.
+TypeScript (strict) · Node.js 22+ · pnpm workspaces · Turborepo · tsup · Vitest · React + Vite (dashboards and playground) · VitePress (docs) · Commander · Zod · ws · BullMQ · PGlite and `node:sqlite` for real-database tests · GitHub Actions · Changesets.
 
 ## Quality
 

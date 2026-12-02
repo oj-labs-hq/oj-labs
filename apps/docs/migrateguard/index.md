@@ -2,7 +2,7 @@
 
 MigrateGuard catches dangerous database migrations before they reach production. It parses your SQL (PostgreSQL, MySQL, SQLite), builds a model of the schema by replaying earlier migrations (or by reading a live database, read-only), and runs safety rules against each migration.
 
-<img class="product-shot" src="/screenshots/migrateguard-terminal.png" alt="MigrateGuard terminal output showing a critical and a warning finding" />
+![MigrateGuard terminal output showing a critical and a warning finding](/screenshots/migrateguard-terminal.png){.product-shot}
 
 ## Quick start
 

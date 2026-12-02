@@ -17,7 +17,7 @@ export const buildAnalyzer: Analyzer = {
         title: "No engines.node",
         message: "package.json does not declare which Node.js versions are supported.",
         file: "package.json",
-        remediation: 'Add "engines": { "node": ">=20" } (matching what you test in CI).',
+        remediation: 'Add "engines": { "node": ">=22" } (matching what you test in CI).',
       });
     }
     const nvmrc = (ctx.readText(".nvmrc") ?? ctx.readText(".node-version"))?.trim();

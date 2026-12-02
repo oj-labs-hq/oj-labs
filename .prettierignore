@@ -6,3 +6,4 @@ pnpm-lock.yaml
 .vitepress/dist
 packages/*/test/fixtures
 docs/assets
+apps/docs/migrateguard/rules.md

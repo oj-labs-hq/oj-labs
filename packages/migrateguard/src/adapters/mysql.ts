@@ -107,14 +107,12 @@ export class MysqlAdapter implements DatabaseAdapter {
       fkGroups.set(k, g);
     }
     for (const g of fkGroups.values()) {
-      schema.tables
-        .get(g.table)
-        ?.foreignKeys.push({
-          name: g.name,
-          columns: g.from,
-          referencesTable: g.ref,
-          referencesColumns: g.to,
-        });
+      schema.tables.get(g.table)?.foreignKeys.push({
+        name: g.name,
+        columns: g.from,
+        referencesTable: g.ref,
+        referencesColumns: g.to,
+      });
     }
     const sizes = await this.q(
       `SELECT TABLE_NAME, TABLE_ROWS FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()`,

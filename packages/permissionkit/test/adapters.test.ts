@@ -12,10 +12,18 @@ import {
 } from "../src/index.js";
 
 const require = createRequire(import.meta.url);
+// node:sqlite ships with Node 22.5+; SQLite-backed tests are skipped on older versions.
+const sqlite = (() => {
+  try {
+    return require("node:sqlite") as typeof import("node:sqlite");
+  } catch {
+    return undefined;
+  }
+})();
 
 /** Contract tests every RoleStore implementation must pass. */
-function contract(name: string, makeStore: () => Promise<RoleStore>) {
-  describe(`${name} RoleStore contract`, () => {
+function contract(name: string, makeStore: () => Promise<RoleStore>, skip = false) {
+  describe.skipIf(skip)(`${name} RoleStore contract`, () => {
     it("saves, lists, updates and deletes roles", async () => {
       const store = await makeStore();
       await store.saveRole({ name: "viewer", permissions: ["posts.read"], deny: [], inherits: [] });
@@ -90,15 +98,18 @@ function contract(name: string, makeStore: () => Promise<RoleStore>) {
 
 contract("Memory", async () => new MemoryRoleStore());
 
-contract("SQLite (node:sqlite)", async () => {
-  const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
-  const store = new SqlRoleStore({
-    dialect: "sqlite",
-    executor: sqliteExecutor(new DatabaseSync(":memory:")),
-  });
-  await store.migrate();
-  return store;
-});
+contract(
+  "SQLite (node:sqlite)",
+  async () => {
+    const store = new SqlRoleStore({
+      dialect: "sqlite",
+      executor: sqliteExecutor(new sqlite!.DatabaseSync(":memory:")),
+    });
+    await store.migrate();
+    return store;
+  },
+  !sqlite,
+);
 
 contract("PostgreSQL (PGlite)", async () => {
   const { PGlite } = await import("@electric-sql/pglite");
@@ -133,11 +144,10 @@ describe("SqlRoleStore safety", () => {
     expect((err as unknown as { code: string }).code).toBe("PK_STORE_QUERY_FAILED");
   });
 
-  it("uses parameters, so hostile values are stored literally", async () => {
-    const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
+  it.skipIf(!sqlite)("uses parameters, so hostile values are stored literally", async () => {
     const store = new SqlRoleStore({
       dialect: "sqlite",
-      executor: sqliteExecutor(new DatabaseSync(":memory:")),
+      executor: sqliteExecutor(new sqlite!.DatabaseSync(":memory:")),
     });
     await store.migrate();
     const evil = "u1'); DELETE FROM permissionkit_roles; --";

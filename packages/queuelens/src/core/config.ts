@@ -27,7 +27,7 @@ export const configSchema = z
     apps: z
       .array(appSchema)
       .min(1)
-      .default([{ name: "default" }]),
+      .prefault([{ name: "default" }]),
     /** keys: structure only (default) · redacted: values with sensitive keys masked · full: raw payloads. */
     payloads: z.enum(["keys", "redacted", "full"]).default("keys"),
     redactKeys: z.array(z.string()).default([]),
@@ -41,7 +41,7 @@ export const configSchema = z
           .default(24 * 7),
       })
       .strict()
-      .default({}),
+      .prefault({}),
     auth: z
       .object({
         /** Read-only token (env var). */
@@ -50,7 +50,7 @@ export const configSchema = z
         adminTokenEnv: envName.default("QUEUELENS_ADMIN_TOKEN"),
       })
       .strict()
-      .default({}),
+      .prefault({}),
     /** PostgreSQL URL env var for persistent metrics. In-memory when unset. */
     metricsDatabaseUrlEnv: envName.optional(),
     alerts: z
@@ -79,7 +79,7 @@ export const configSchema = z
           .default([]),
       })
       .strict()
-      .default({}),
+      .prefault({}),
   })
   .strict();
 

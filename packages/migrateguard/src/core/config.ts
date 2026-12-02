@@ -25,7 +25,7 @@ const databaseSchema = z
 
 const overridable = {
   failOn: severity.optional(),
-  rules: z.record(ruleSetting).optional(),
+  rules: z.record(z.string(), ruleSetting).optional(),
   baseline: z.string().optional(),
   database: databaseSchema.partial().optional(),
 };
@@ -47,7 +47,7 @@ export const configSchema = z
     ignore: z.array(z.string()).default([]),
     includeDown: z.boolean().default(false),
     failOn: severity.default("error"),
-    rules: z.record(ruleSetting).default({}),
+    rules: z.record(z.string(), ruleSetting).prefault({}),
     customRules: z.array(z.string()).default([]),
     /** Migrations whose version is <= baseline are replayed for schema state but not analysed. */
     baseline: z.string().optional(),
@@ -56,7 +56,7 @@ export const configSchema = z
     /** With database statistics, tables below this row count skip lock-related warnings. */
     smallTableRows: z.number().int().nonnegative().default(10_000),
     database: databaseSchema.optional(),
-    environments: z.record(z.object(overridable).strict()).default({}),
+    environments: z.record(z.string(), z.object(overridable).strict()).prefault({}),
   })
   .strict();
 

@@ -54,7 +54,7 @@ Use a database user that only has `SELECT` on the catalog and history tables.
 
 ## Other CI systems
 
-Any runner with Node 20+ works:
+Any runner with Node 22+ works:
 
 ```bash
 npx --yes @oj-labs/migrateguard check --ci --format json --output migrateguard.json

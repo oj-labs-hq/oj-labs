@@ -1,0 +1,67 @@
+name: Pages
+
+# Builds the documentation site and the playground and publishes them to GitHub Pages:
+#   https://oj-labs-hq.github.io/oj-labs/              documentation
+#   https://oj-labs-hq.github.io/oj-labs/playground/   playground
+#
+# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# With a custom domain, set SITE_BASE to "/" and add the domain in the Pages settings.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a deployment that is already running; queue the next one instead.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE_BASE: /oj-labs/
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The playground runs the real PermissionKit and MigrateGuard builds in the browser.
+      - name: Build the playground and its packages
+        run: pnpm turbo run build --filter=@oj-labs/playground...
+        env:
+          PLAYGROUND_BASE: ${{ env.SITE_BASE }}playground/
+      - name: Build the documentation
+        run: pnpm --filter @oj-labs/docs build
+        env:
+          DOCS_BASE: ${{ env.SITE_BASE }}
+      - name: Assemble the site
+        run: |
+          cp -r apps/playground/dist apps/docs/.vitepress/dist/playground
+          cp docs/assets/brand/social-preview.png apps/docs/.vitepress/dist/social-preview.png
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/docs/.vitepress/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

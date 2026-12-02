@@ -15,10 +15,10 @@ const endpointSchema = z
     response: z
       .object({
         status: z.number().int().min(100).max(599).default(200),
-        headers: z.record(z.string()).default({ "content-type": "application/json" }),
+        headers: z.record(z.string(), z.string()).default({ "content-type": "application/json" }),
         body: z.string().default('{"received":true}'),
       })
-      .default({}),
+      .prefault({}),
     /** Artificial latency before responding, in milliseconds. */
     delayMs: z.number().int().min(0).max(120_000).default(0),
     /** Simulate failures: respond with `status` for this fraction of requests (0–1). */
@@ -57,22 +57,22 @@ export const configSchema = z
         tokenEnv: z.string().optional(),
       })
       .strict()
-      .default({}),
+      .prefault({}),
     endpoints: z
       .array(endpointSchema)
       .min(1)
-      .default([{ name: "default", path: "/webhooks" }]),
+      .prefault([{ name: "default", path: "/webhooks" }]),
     retention: z
       .object({
         maxRequests: z.number().int().min(1).max(100_000).default(1000),
         maxAgeHours: z.number().min(0).default(72),
       })
       .strict()
-      .default({}),
+      .prefault({}),
     storage: z
       .object({ dir: z.string().default(".webhooklab"), persist: z.boolean().default(true) })
       .strict()
-      .default({}),
+      .prefault({}),
     /** Maximum request body size captured, in bytes. Larger bodies get 413. */
     maxBodyBytes: z
       .number()

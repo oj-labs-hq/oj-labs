@@ -16,12 +16,31 @@ const product = (
   ],
 });
 
+// The site is served from https://oj-labs-hq.github.io/oj-labs/ in production (DOCS_BASE is set by
+// the Pages workflow). Locally it runs at the root. With a custom domain, set DOCS_BASE to "/".
+const base = process.env.DOCS_BASE ?? "/";
+const playgroundUrl =
+  process.env.PLAYGROUND_URL ?? "https://oj-labs-hq.github.io/oj-labs/playground/";
+
 export default defineConfig({
   title: "OJ Labs",
   description: "Tools that make developers more productive.",
+  base,
   cleanUrls: true,
   lastUpdated: true,
-  head: [["link", { rel: "icon", href: "/icon.svg", type: "image/svg+xml" }]],
+  head: [
+    ["link", { rel: "icon", href: `${base}icon.svg`, type: "image/svg+xml" }],
+    ["meta", { property: "og:title", content: "OJ Labs" }],
+    [
+      "meta",
+      { property: "og:description", content: "Tools that make developers more productive." },
+    ],
+    [
+      "meta",
+      { property: "og:image", content: "https://oj-labs-hq.github.io/oj-labs/social-preview.png" },
+    ],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
+  ],
   themeConfig: {
     logo: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "OJ Labs" },
     nav: [
@@ -36,6 +55,7 @@ export default defineConfig({
           { text: "Project Doctor", link: "/project-doctor/" },
         ],
       },
+      { text: "Playground", link: playgroundUrl },
       { text: "Architecture", link: "/architecture" },
       { text: "Security", link: "/security" },
     ],

@@ -11,7 +11,7 @@ export const configSchema = z
     /** Glob patterns (relative, forward slashes) excluded from scanning. */
     ignore: z.array(z.string()).default([]),
     /** Override severities or turn rules off: { "PD-STR-002": "off" }. */
-    rules: z.record(z.union([severity, z.literal("off")])).default({}),
+    rules: z.record(z.string(), z.union([severity, z.literal("off")])).prefault({}),
     /** Analyzer ids to skip entirely, e.g. ["docker"]. */
     disable: z.array(z.string()).default([]),
     /** JavaScript modules exporting additional analyzers. */

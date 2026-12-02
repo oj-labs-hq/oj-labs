@@ -2,7 +2,7 @@
 
 PermissionKit is a deny-by-default authorization engine for TypeScript backends. It starts with role-based access control and adds what real applications need: direct and resource-scoped grants, conditional permissions, policies, explicit denies, multi-tenant isolation, safe caching, versioning and audit hooks. It has no runtime dependencies and runs in Node.js, edge runtimes and browsers.
 
-<img class="product-shot" src="/screenshots/permissionkit-playground.png" alt="PermissionKit playground evaluating a request against roles and policies" />
+![PermissionKit playground evaluating a request against roles and policies](/screenshots/permissionkit-playground.png){.product-shot}
 
 ## Install
 

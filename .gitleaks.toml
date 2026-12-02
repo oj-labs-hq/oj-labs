@@ -1,0 +1,18 @@
+# gitleaks configuration: default rules, plus an allowlist for test fixtures and docs that
+# contain deliberately fake credentials (e.g. "postgres://admin:hunter2@127.0.0.1:1/db" used to
+# prove that passwords are redacted). Real secrets must never be committed anywhere.
+title = "OJ Labs"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Intentionally fake credentials in tests, fixtures and documentation examples"
+paths = [
+  '''(^|/)test/''',
+  '''(^|/)e2e/''',
+  '''(^|/)fixtures/''',
+  '''(^|/)bench/''',
+  '''\.md$''',
+  '''^docker-compose\.yml$''',
+]

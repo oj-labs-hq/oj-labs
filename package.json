@@ -6,7 +6,7 @@
   "author": "Samuel Ojo",
   "packageManager": "pnpm@9.15.4",
   "engines": {
-    "node": ">=20.11"
+    "node": ">=22"
   },
   "scripts": {
     "build": "turbo run build",
@@ -35,5 +35,10 @@
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.1",
     "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "overrides": {
+      "multer": "^2.3.0"
+    }
   }
 }

@@ -2,7 +2,7 @@
 
 QueueLens is a self-hosted dashboard and API for background jobs. It connects to BullMQ on Redis, discovers your queues, and shows what is waiting, running, delayed, failed and completed, how long jobs take, how often they fail, and which workers are connected. Admins can retry, promote and remove jobs and pause queues; QueueLens reports success only after BullMQ confirms the new state.
 
-<img class="product-shot" src="/screenshots/queuelens-dashboard.png" alt="QueueLens overview with throughput chart and queue table" />
+![QueueLens overview with throughput chart and queue table](/screenshots/queuelens-dashboard.png){.product-shot}
 
 ## Quick start
 

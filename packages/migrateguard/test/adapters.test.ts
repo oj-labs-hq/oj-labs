@@ -2,13 +2,21 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PostgresAdapter, SqliteAdapter, connect, connectSqlite } from "../src/adapters/index.js";
 import { analyzeMigrations } from "../src/core/analyzer.js";
 import type { MigrationFile } from "../src/core/types.js";
 
 const require = createRequire(import.meta.url);
-const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
+// node:sqlite ships with Node 22.5+. On older Node the SQLite suite is skipped, matching the
+// adapter's documented requirement (connectSqlite reports MG_DRIVER_MISSING there).
+const sqlite = (() => {
+  try {
+    return require("node:sqlite") as typeof import("node:sqlite");
+  } catch {
+    return undefined;
+  }
+})();
 
 const dir = mkdtempSync(join(tmpdir(), "mg-adapter-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -22,17 +30,20 @@ const file = (path: string, content: string): MigrationFile => ({
   isDown: false,
 });
 
-describe("SQLite adapter (node:sqlite, real database)", () => {
+describe.skipIf(!sqlite)("SQLite adapter (node:sqlite, real database)", () => {
   const dbPath = join(dir, "app.db");
-  const setup = new DatabaseSync(dbPath);
-  setup.exec(`
-    CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT NOT NULL, name TEXT);
-    CREATE UNIQUE INDEX users_email ON users (email);
-    CREATE TABLE posts (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), title TEXT);
-    CREATE TABLE knex_migrations (id INTEGER PRIMARY KEY, name TEXT);
-    INSERT INTO knex_migrations (name) VALUES ('001_init.sql');
-  `);
-  setup.close();
+  const DatabaseSync = sqlite?.DatabaseSync as NonNullable<typeof sqlite>["DatabaseSync"];
+  beforeAll(() => {
+    const setup = new DatabaseSync(dbPath);
+    setup.exec(`
+      CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT NOT NULL, name TEXT);
+      CREATE UNIQUE INDEX users_email ON users (email);
+      CREATE TABLE posts (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), title TEXT);
+      CREATE TABLE knex_migrations (id INTEGER PRIMARY KEY, name TEXT);
+      INSERT INTO knex_migrations (name) VALUES ('001_init.sql');
+    `);
+    setup.close();
+  });
 
   it("inspects tables, columns, indexes and foreign keys", async () => {
     const adapter = await connectSqlite(dbPath);

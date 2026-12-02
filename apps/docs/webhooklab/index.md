@@ -2,7 +2,7 @@
 
 WebhookLab gives you a local endpoint for webhooks. It records every request exactly as received, optionally forwards it to your app and relays the response, and lets you inspect, search, compare, export and replay requests from the CLI or a live dashboard. It is local-first: no account, no cloud relay, and payloads never leave your machine.
 
-<img class="product-shot" src="/screenshots/webhooklab-dashboard.png" alt="WebhookLab dashboard showing a request list and a formatted JSON payload" />
+![WebhookLab dashboard showing a request list and a formatted JSON payload](/screenshots/webhooklab-dashboard.png){.product-shot}
 
 ## Quick start
 

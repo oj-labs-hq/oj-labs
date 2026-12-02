@@ -2,7 +2,7 @@
 
 Project Doctor inspects a project and tells you what will hurt before it does: undeclared dependencies, drifting lockfiles, environment variables missing in production, committed secrets, loose TypeScript, unpinned base images, CI that never runs tests, and more. Every finding has a stable id, a location and a concrete fix, and the health score is computed by a documented formula.
 
-<img class="product-shot" src="/screenshots/project-doctor-terminal.png" alt="Project Doctor terminal output with a health summary and score" />
+![Project Doctor terminal output with a health summary and score](/screenshots/project-doctor-terminal.png){.product-shot}
 
 ## Quick start
 

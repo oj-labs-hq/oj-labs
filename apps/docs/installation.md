@@ -1,6 +1,6 @@
 # Installation
 
-Requirements: **Node.js 20.11 or newer**. MigrateGuard's SQLite inspection uses Node's built-in `node:sqlite`, which needs Node 22.5+.
+Requirements: **Node.js 22 or newer** (22 and 24 are the current LTS releases). MigrateGuard's SQLite inspection uses Node's built-in `node:sqlite`, available from Node 22.5.
 
 ## CLIs
 
