@@ -2,7 +2,7 @@
 # Build from the repository root:
 #   docker build -f packages/queuelens/Dockerfile -t oj-labs/queuelens .
 
-FROM node:22.12-alpine AS build
+FROM node:26.13-alpine AS build
 WORKDIR /repo
 RUN corepack enable
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json tsconfig.base.json ./
@@ -18,7 +18,7 @@ RUN pnpm --filter @oj-labs/shared build && pnpm --filter @oj-labs/queuelens buil
 RUN pnpm --filter @oj-labs/queuelens deploy --prod /out \
  && cd /out && npm install --omit=dev --no-save bullmq@5 ioredis@5 pg@8
 
-FROM node:22.12-alpine AS runtime
+FROM node:26.13-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /out /app
@@ -29,7 +29,7 @@ HEALTHCHECK --interval=10s --timeout=3s CMD wget -qO- http://127.0.0.1:9300/heal
 CMD ["node", "dist/cli.js", "start", "--host", "0.0.0.0"]
 
 # Demo producer + worker used by docker-compose's "queuelens" profile.
-FROM node:22.12-alpine AS demo
+FROM node:26.13-alpine AS demo
 WORKDIR /repo
 COPY --from=build /repo /repo
 USER node
