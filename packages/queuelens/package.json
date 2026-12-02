@@ -72,7 +72,7 @@
     "@electric-sql/pglite": "^0.2.15",
     "@oj-labs/shared": "workspace:*",
     "@types/pg": "^8.11.10",
-    "@types/react": "^18.3.18",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^18.3.5",
     "@types/ws": "^8.5.13",
     "@vitejs/plugin-react": "^4.3.4",
@@ -80,7 +80,7 @@
     "ioredis": "^5.4.2",
     "pg": "^8.13.1",
     "playwright-core": "^1.49.1",
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "react-dom": "^18.3.1",
     "vite": "^5.4.11"
   },
