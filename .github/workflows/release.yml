@@ -1,20 +1,29 @@
 name: Release
 
-# Versioning uses Changesets: each PR adds a changeset; merging to main opens a "Version
-# Packages" PR. Merging that PR publishes only the packages whose versions changed.
-# Publishing requires the NPM_TOKEN secret and is skipped when it is not configured.
+# Versioning uses Changesets. Each PR that changes a published package adds a changeset.
+#
+#   - On every push to main: validate the release, and open or update a "Version Packages"
+#     PR that bumps versions and changelogs. Nothing is published.
+#   - Publishing is manual only: Actions → Release → Run workflow, and type "publish" to
+#     confirm. It needs the NPM_TOKEN secret and publishes only versions not already on npm.
+#
+# Publishing to npm is permanent for a given version, so it never happens as a side effect
+# of a push.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+    inputs:
+      confirm:
+        description: 'Type "publish" to publish unreleased package versions to npm'
+        required: true
+        type: string
 
 concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -33,11 +42,49 @@ jobs:
       - name: Verify package contents
         run: node scripts/verify-packages.mjs
 
-  release:
-    name: Version or publish
+  version:
+    name: Version Packages PR
     needs: validate
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Open or update the Version Packages PR
+        uses: changesets/action@v1
+        with:
+          # No `publish` input: this job can only open a PR, never publish.
+          version: pnpm changeset version
+          commit: "chore: version packages"
+          title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    name: Publish to npm (manual)
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # npm provenance
+    steps:
+      - name: Require the NPM_TOKEN secret
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::NPM_TOKEN is not configured; nothing was published."
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -47,16 +94,10 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Create release PR or publish
-        if: env.NPM_TOKEN != ''
-        uses: changesets/action@v1
-        with:
-          version: pnpm changeset version
-          publish: pnpm changeset publish
-          commit: "chore: version packages"
-          title: "chore: version packages"
+      - name: Publish unreleased versions
+        run: pnpm changeset publish
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
+      - name: Push release tags
+        run: git push --follow-tags
