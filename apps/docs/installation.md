@@ -43,7 +43,7 @@ docker compose --profile queuelens up -d
 ## From source
 
 ```bash
-git clone https://github.com/oj-labs/oj-labs.git
+git clone https://github.com/oj-labs-hq/oj-labs.git
 cd oj-labs
 corepack enable
 pnpm install

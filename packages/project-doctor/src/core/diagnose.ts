@@ -96,7 +96,7 @@ export async function diagnose(options: DiagnoseOptions): Promise<Report> {
         title: `Analyzer "${analyzer.id}" failed`,
         message: (err as Error).message,
         remediation:
-          "Please report this at https://github.com/oj-labs/oj-labs/issues with the project layout (no secrets).",
+          "Please report this at https://github.com/oj-labs-hq/oj-labs/issues with the project layout (no secrets).",
       });
     }
   }

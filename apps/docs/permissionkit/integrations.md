@@ -73,4 +73,4 @@ const decision = await permissions.check({
 if (!decision.allowed) return reply(403);
 ```
 
-Runnable examples with tests: [`examples/express`](https://github.com/oj-labs/oj-labs/tree/main/examples/express), [`examples/fastify`](https://github.com/oj-labs/oj-labs/tree/main/examples/fastify), [`examples/nestjs`](https://github.com/oj-labs/oj-labs/tree/main/examples/nestjs).
+Runnable examples with tests: [`examples/express`](https://github.com/oj-labs-hq/oj-labs/tree/main/examples/express), [`examples/fastify`](https://github.com/oj-labs-hq/oj-labs/tree/main/examples/fastify), [`examples/nestjs`](https://github.com/oj-labs-hq/oj-labs/tree/main/examples/nestjs).

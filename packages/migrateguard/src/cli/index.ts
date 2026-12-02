@@ -77,7 +77,7 @@ Exit codes:
   3  unexpected error (I/O, database connection)
 
 MigrateGuard never executes migrations and only opens read-only database sessions.
-Docs: https://github.com/oj-labs/oj-labs/tree/main/packages/migrateguard`,
+Docs: https://github.com/oj-labs-hq/oj-labs/tree/main/packages/migrateguard`,
   );
 
 const globals = (): GlobalOpts & { cwd: string } => {

@@ -157,7 +157,7 @@ export function formatSarif(result: AnalysisResult, version: string): string {
             driver: {
               name: "MigrateGuard",
               version,
-              informationUri: "https://github.com/oj-labs/oj-labs/tree/main/packages/migrateguard",
+              informationUri: "https://github.com/oj-labs-hq/oj-labs/tree/main/packages/migrateguard",
               rules: [...rules.values()].map((f) => ({
                 id: f.ruleId,
                 shortDescription: { text: f.title },

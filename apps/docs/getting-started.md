@@ -47,4 +47,4 @@ await permissions.can({ subject: { id: "u1", roles: ["viewer"] }, action: "posts
 
 Every CLI supports `--help`, uses exit code `0` for success, `1` for findings at or above your threshold, `2` for usage or configuration errors and `3` for unexpected failures, and has a machine-readable output format.
 
-You can also try PermissionKit and MigrateGuard in the [playground](https://github.com/oj-labs/oj-labs/tree/main/apps/playground), which runs both engines entirely in the browser.
+You can also try PermissionKit and MigrateGuard in the [playground](https://github.com/oj-labs-hq/oj-labs/tree/main/apps/playground), which runs both engines entirely in the browser.

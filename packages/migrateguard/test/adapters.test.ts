@@ -179,7 +179,7 @@ describe("connection handling", () => {
     );
     expect(err).toMatchObject({ code: "MG_DB_CONNECTION_FAILED" });
     expect(String((err as Error).message)).not.toContain("hunter2");
-  });
+  }, 60_000); // bounded by the adapter's 10s connect timeout; headroom for slow CI machines
 
   it.skipIf(!process.env.DATABASE_URL)(
     "inspects a real PostgreSQL server from DATABASE_URL",

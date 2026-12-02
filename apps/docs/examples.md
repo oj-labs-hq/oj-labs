@@ -1,6 +1,6 @@
 # Examples and integrations
 
-Every example in [`examples/`](https://github.com/oj-labs/oj-labs/tree/main/examples) is runnable and has tests that run in CI.
+Every example in [`examples/`](https://github.com/oj-labs-hq/oj-labs/tree/main/examples) is runnable and has tests that run in CI.
 
 | Example             | Shows                                                                                                                              | Real services needed                                                 |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |

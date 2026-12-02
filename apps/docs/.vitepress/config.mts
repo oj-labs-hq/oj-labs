@@ -90,8 +90,8 @@ export default defineConfig({
       },
     ],
     search: { provider: "local" },
-    socialLinks: [{ icon: "github", link: "https://github.com/oj-labs/oj-labs" }],
-    editLink: { pattern: "https://github.com/oj-labs/oj-labs/edit/main/apps/docs/:path" },
+    socialLinks: [{ icon: "github", link: "https://github.com/oj-labs-hq/oj-labs" }],
+    editLink: { pattern: "https://github.com/oj-labs-hq/oj-labs/edit/main/apps/docs/:path" },
     footer: {
       message: "Released under the MIT License.",
       copyright: "OJ Labs · Founded and maintained by Samuel Ojo",

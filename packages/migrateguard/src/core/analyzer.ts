@@ -20,7 +20,7 @@ import {
 } from "./types.js";
 
 export const DOCS_BASE =
-  "https://github.com/oj-labs/oj-labs/blob/main/apps/docs/migrateguard/rules.md";
+  "https://github.com/oj-labs-hq/oj-labs/blob/main/apps/docs/migrateguard/rules.md";
 
 export const docsUrlFor = (ruleId: string) => `${DOCS_BASE}#${ruleId.toLowerCase()}`;
 

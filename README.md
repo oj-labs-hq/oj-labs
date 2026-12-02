@@ -8,8 +8,8 @@
 
 Open-source utilities, SDKs, libraries and infrastructure built to simplify modern software development.
 
-[![CI](https://github.com/oj-labs/oj-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/oj-labs/oj-labs/actions/workflows/ci.yml)
-[![Security](https://github.com/oj-labs/oj-labs/actions/workflows/security.yml/badge.svg)](https://github.com/oj-labs/oj-labs/actions/workflows/security.yml)
+[![CI](https://github.com/oj-labs-hq/oj-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/oj-labs-hq/oj-labs/actions/workflows/ci.yml)
+[![Security](https://github.com/oj-labs-hq/oj-labs/actions/workflows/security.yml/badge.svg)](https://github.com/oj-labs-hq/oj-labs/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](tsconfig.base.json)
 [![Docs](https://img.shields.io/badge/docs-VitePress-0f766e.svg)](apps/docs)
@@ -137,7 +137,7 @@ All screenshots are captured from the running tools by [`scripts/screenshots/cap
 **Requirements:** Node.js 20.11+ (22 recommended), pnpm 9 for development.
 
 ```bash
-git clone https://github.com/oj-labs/oj-labs.git
+git clone https://github.com/oj-labs-hq/oj-labs.git
 cd oj-labs
 corepack enable
 pnpm install

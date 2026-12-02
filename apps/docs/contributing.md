@@ -1,9 +1,9 @@
 # Contributing
 
-Contributions are welcome, from typo fixes to new adapters. The full guide lives in [CONTRIBUTING.md](https://github.com/oj-labs/oj-labs/blob/main/CONTRIBUTING.md). The short version:
+Contributions are welcome, from typo fixes to new adapters. The full guide lives in [CONTRIBUTING.md](https://github.com/oj-labs-hq/oj-labs/blob/main/CONTRIBUTING.md). The short version:
 
 ```bash
-git clone https://github.com/oj-labs/oj-labs.git
+git clone https://github.com/oj-labs-hq/oj-labs.git
 cd oj-labs && corepack enable && pnpm install
 pnpm --filter @oj-labs/migrateguard... build      # one product and its internal dependencies
 pnpm --filter @oj-labs/migrateguard test

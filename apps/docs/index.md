@@ -10,7 +10,7 @@ hero:
       link: /getting-started
     - theme: alt
       text: View on GitHub
-      link: https://github.com/oj-labs/oj-labs
+      link: https://github.com/oj-labs-hq/oj-labs
 features:
   - title: MigrateGuard
     details: Catch destructive, locking and out-of-order database migrations before they reach production. PostgreSQL, MySQL, SQLite.

@@ -169,6 +169,8 @@ export async function connectPostgres(url: string): Promise<PostgresAdapter> {
     connectionString: url,
     options: "-c default_transaction_read_only=on",
     statement_timeout: 30_000,
+    // Fail fast when the server is unreachable instead of waiting on OS-level TCP retries.
+    connectionTimeoutMillis: 10_000,
   });
   try {
     await client.connect();

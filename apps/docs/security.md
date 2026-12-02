@@ -2,7 +2,7 @@
 
 ## Reporting vulnerabilities
 
-Report privately via the repository's **Security → Report a vulnerability** page. Do not open public issues for security problems. See [SECURITY.md](https://github.com/oj-labs/oj-labs/blob/main/SECURITY.md).
+Report privately via the repository's **Security → Report a vulnerability** page. Do not open public issues for security problems. See [SECURITY.md](https://github.com/oj-labs-hq/oj-labs/blob/main/SECURITY.md).
 
 ## Security properties by product
 

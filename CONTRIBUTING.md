@@ -7,7 +7,7 @@ Thanks for helping. You do **not** need to understand the whole monorepo to cont
 Requirements: Node.js 20.11+ (22 recommended), pnpm 9 (`corepack enable`), git. Docker is optional and only needed for integration tests against Redis, PostgreSQL and MySQL.
 
 ```bash
-git clone https://github.com/oj-labs/oj-labs.git
+git clone https://github.com/oj-labs-hq/oj-labs.git
 cd oj-labs
 pnpm install
 pnpm build
