@@ -48,7 +48,7 @@ jobs:
         run: |
           cp -r apps/playground/dist apps/docs/.vitepress/dist/playground
           cp docs/assets/brand/social-preview.png apps/docs/.vitepress/dist/social-preview.png
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/docs/.vitepress/dist
 
