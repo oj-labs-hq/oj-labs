@@ -1,6 +1,7 @@
 {
   "name": "@oj-labs/shared",
   "version": "0.1.0",
+  "private": true,
   "description": "Small, dependency-light utilities shared by OJ Labs tools: errors, redaction and terminal formatting.",
   "license": "MIT",
   "author": "Samuel Ojo",

@@ -1,6 +1,7 @@
 {
   "name": "@oj-labs/logger",
   "version": "0.1.0",
+  "private": true,
   "description": "Structured, redacting logger used inside OJ Labs tools.",
   "license": "MIT",
   "author": "Samuel Ojo",
