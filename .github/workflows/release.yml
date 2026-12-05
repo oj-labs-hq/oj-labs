@@ -59,7 +59,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Open or update the Version Packages PR
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           # No `publish` input: this job can only open a PR, never publish.
           version: pnpm changeset version
