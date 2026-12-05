@@ -76,7 +76,7 @@
     "@types/react-dom": "^18.3.5",
     "@types/ws": "^8.5.13",
     "@vitejs/plugin-react": "^4.3.4",
-    "bullmq": "^5.34.4",
+    "bullmq": "^6.7.10",
     "ioredis": "^5.4.2",
     "pg": "^8.13.1",
     "playwright-core": "^1.49.1",
