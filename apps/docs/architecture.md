@@ -41,7 +41,7 @@ flowchart LR
 
 - `tsup` builds ESM, CommonJS and type declarations; CLIs are ESM with a shebang. Dashboards are built by Vite into each package's `dist/dashboard`.
 - Turborepo caches `build`, `typecheck` and `test` per package (`pnpm --filter <pkg>...` for one product).
-- Changesets versions packages independently; the release workflow publishes only when `NPM_TOKEN` is configured.
+- Changesets versions packages independently; publishing is a manual workflow run that uses npm Trusted Publishing, so no npm token is stored.
 
 ## Repository map
 
