@@ -45,6 +45,42 @@ try {
   await og.close();
   console.log("✔ social-preview.png");
 
+  // LinkedIn profile banner: 1584×396. The profile photo covers the lower left, so content
+  // sits on the right.
+  const li = await browser.newPage({ viewport: { width: 1584, height: 396 } });
+  await li.setContent(`<!doctype html><html><head><style>
+    body { margin:0; width:1584px; height:396px; background:#0e0d0c; color:#f5f5f4; overflow:hidden;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif; position:relative; }
+    .glow { position:absolute; right:-160px; top:-220px; width:760px; height:760px; border-radius:50%;
+      background: radial-gradient(circle, rgba(45,212,191,0.13), rgba(45,212,191,0) 65%); }
+    .grid { position:absolute; inset:0; background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 44px 44px; mask-image: linear-gradient(90deg, transparent 15%, #000 70%); }
+    .content { position:absolute; right:88px; top:0; bottom:0; display:flex; flex-direction:column;
+      justify-content:center; align-items:flex-end; text-align:right; }
+    .row { display:flex; align-items:center; gap:20px; }
+    .row svg { width:84px; height:auto; }
+    h1 { margin:0; font-size:58px; font-weight:800; letter-spacing:-0.03em; }
+    p { margin:16px 0 0; font-size:26px; color:#d6d3d1; font-weight:500; }
+    ul { display:flex; gap:10px; padding:0; margin:26px 0 0; list-style:none; }
+    li { font-size:17px; color:#a8a29e; border:1px solid #292524; border-radius:999px; padding:6px 14px; background:rgba(14,13,12,0.7); }
+    .url { margin-top:22px; font-size:17px; color:#2dd4bf; }
+    .bar { position:absolute; left:0; right:0; bottom:0; height:6px; background:#0f766e; }
+  </style></head><body>
+    <div class="glow"></div><div class="grid"></div>
+    <div class="content">
+      <div class="row">${mark}<h1>OJ Labs</h1></div>
+      <p>Open-source tools that make developers more productive.</p>
+      <ul><li>MigrateGuard</li><li>WebhookLab</li><li>PermissionKit</li><li>QueueLens</li><li>Project Doctor</li></ul>
+      <div class="url">oj-labs-hq.github.io/oj-labs</div>
+    </div>
+    <div class="bar"></div>
+  </body></html>`);
+  await li.screenshot({ path: join(brand, "linkedin-banner.png") });
+  await li.close();
+  console.log("✔ linkedin-banner.png");
+
   for (const size of [512, 192, 32]) {
     const page = await browser.newPage({ viewport: { width: size, height: size } });
     await page.setContent(
