@@ -1,6 +1,6 @@
 {
   "name": "@oj-labs/migrateguard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Catch dangerous database migrations before they reach production. Static analysis for PostgreSQL, MySQL and SQLite migrations.",
   "license": "MIT",
   "author": "Samuel Ojo",

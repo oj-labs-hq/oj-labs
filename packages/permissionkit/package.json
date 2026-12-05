@@ -1,6 +1,6 @@
 {
   "name": "@oj-labs/permissionkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-independent, deny-by-default authorization engine: RBAC, policies, conditions, tenancy and audit hooks.",
   "license": "MIT",
   "author": "Samuel Ojo",

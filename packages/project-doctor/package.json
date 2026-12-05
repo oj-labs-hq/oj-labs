@@ -1,6 +1,6 @@
 {
   "name": "@oj-labs/project-doctor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Diagnose project health before you ship: dependencies, environment variables, secrets, TypeScript, Docker, CI and deployment readiness.",
   "license": "MIT",
   "author": "Samuel Ojo",
