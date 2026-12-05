@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.2.15",
+    "@electric-sql/pglite": "^0.6.1",
     "@oj-labs/migrateguard": "workspace:*",
     "pg": "^8.13.1"
   }
