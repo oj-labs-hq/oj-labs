@@ -83,14 +83,14 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          registry-url: https://registry.npmjs.org
-      # npm Trusted Publishing (OIDC) needs npm 11.5.1 or later; no token is stored.
+      # npm Trusted Publishing (OIDC) needs npm 11.5.1 or later; no token is stored, and no
+      # registry-url is set so setup-node does not write a placeholder auth token to .npmrc.
       - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Publish unreleased versions
-        run: pnpm changeset publish
+        run: node scripts/publish.mjs
         env:
           NPM_CONFIG_PROVENANCE: "true"
       - name: Push release tags
-        run: git push --follow-tags
+        run: git push origin --tags
