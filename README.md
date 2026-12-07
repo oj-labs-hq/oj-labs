@@ -115,7 +115,7 @@ npx @oj-labs/project-doctor check
 </table>
 
 > [!IMPORTANT]
-> Use the `@oj-labs/` scope. The unscoped npm names `queuelens` and `project-doctor` belong to unrelated packages. The packages are ready for publication but **not yet published to npm**; until then, [build from source](#installation).
+> Use the `@oj-labs/` scope. The unscoped npm names `queuelens` and `project-doctor` belong to unrelated packages. All five are published on npm with [provenance](https://docs.npmjs.com/generating-provenance-statements): [migrateguard](https://www.npmjs.com/package/@oj-labs/migrateguard) · [webhooklab](https://www.npmjs.com/package/@oj-labs/webhooklab) · [permissionkit](https://www.npmjs.com/package/@oj-labs/permissionkit) · [queuelens](https://www.npmjs.com/package/@oj-labs/queuelens) · [project-doctor](https://www.npmjs.com/package/@oj-labs/project-doctor).
 
 ## Screenshots
 

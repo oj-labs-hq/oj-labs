@@ -4,7 +4,7 @@
 No. Each package is independent: installing one never installs another.
 
 **Are the packages on npm?**
-They are prepared for publication under the `@oj-labs` scope but have not been published yet. Build from source in the meantime ([Installation](/installation#from-source)).
+Yes, under the `@oj-labs` scope, for example `npm install @oj-labs/permissionkit` or `npx @oj-labs/migrateguard check`. Every release is published from the repository's GitHub Actions workflow through npm Trusted Publishing, with provenance you can verify on each package's npm page.
 
 **Why `npx @oj-labs/queuelens` instead of `npx queuelens`?**
 The unscoped names `queuelens` and `project-doctor` on npm belong to unrelated projects. Always use the scope.

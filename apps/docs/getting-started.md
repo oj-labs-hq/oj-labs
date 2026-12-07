@@ -14,8 +14,8 @@ OJ Labs is five independent tools. Install only the one you need: none of them d
 The unscoped npm names `queuelens` and `project-doctor` belong to unrelated packages by other authors. Always use the `@oj-labs/` scope: `npx @oj-labs/queuelens`, not `npx queuelens`.
 :::
 
-::: info Publication status
-The packages are prepared for npm but have not been published yet. Until they are, build from source: see [Installation](/installation#from-source).
+::: tip Published on npm
+All five tools are on npm under the `@oj-labs` scope, published from GitHub Actions with [provenance](https://docs.npmjs.com/generating-provenance-statements): [migrateguard](https://www.npmjs.com/package/@oj-labs/migrateguard), [webhooklab](https://www.npmjs.com/package/@oj-labs/webhooklab), [permissionkit](https://www.npmjs.com/package/@oj-labs/permissionkit), [queuelens](https://www.npmjs.com/package/@oj-labs/queuelens) and [project-doctor](https://www.npmjs.com/package/@oj-labs/project-doctor). To work on the tools themselves, see [building from source](/installation#from-source).
 :::
 
 ## Five-minute tour
