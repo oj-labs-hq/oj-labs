@@ -132,7 +132,7 @@ export class ProjectContext {
         if (e.isDirectory()) {
           if (!DEFAULT_IGNORED_DIRS.has(e.name)) queue.push(abs);
         } else if (e.isFile()) {
-          let size = 0;
+          let size: number;
           try {
             size = statSync(abs).size;
           } catch {

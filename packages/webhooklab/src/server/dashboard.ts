@@ -273,7 +273,7 @@ export function attachLiveUpdates(
   const wss = new WebSocketServer({ noServer: true, maxPayload: 1024 });
   server.on("upgrade", (req, socket, head) => {
     const okHost = deps.allowedHosts().includes((req.headers.host ?? "").toLowerCase());
-    let okOrigin = false;
+    let okOrigin: boolean;
     try {
       okOrigin = req.headers.origin
         ? deps.allowedHosts().includes(new URL(req.headers.origin).host.toLowerCase())

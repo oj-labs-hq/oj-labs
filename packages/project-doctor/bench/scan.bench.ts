@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { bench, describe } from "vitest";
+import { test } from "vitest";
 import { diagnose } from "../src/core/diagnose.js";
 
 // A synthetic 2,000-file project with a node_modules tree that must be skipped.
@@ -22,12 +22,8 @@ for (let d = 0; d < 40; d++) {
 mkdirSync(join(root, "node_modules", "big"), { recursive: true });
 for (let f = 0; f < 2000; f++) writeFileSync(join(root, "node_modules", "big", `${f}.js`), "x");
 
-describe("Project Doctor scan", () => {
-  bench(
-    "diagnose a 2,000-file project",
-    async () => {
-      await diagnose({ root });
-    },
-    { iterations: 5 },
-  );
+test("Project Doctor scan", async ({ bench }) => {
+  await bench("diagnose a 2,000-file project", async () => {
+    await diagnose({ root });
+  }).run({ iterations: 5 });
 });
