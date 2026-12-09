@@ -9,6 +9,6 @@
   },
   "devDependencies": {
     "@oj-labs/migrateguard": "workspace:*",
-    "mysql2": "^3.11.5"
+    "mysql2": "^3.26.1"
   }
 }
