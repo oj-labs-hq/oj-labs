@@ -137,7 +137,7 @@ All screenshots are captured from the running tools by [`scripts/screenshots/cap
 
 ## Installation
 
-**Requirements:** Node.js 22+ (24 recommended), pnpm 9 for development.
+**Requirements:** Node.js 22.12+ (24 recommended); Node.js 22.18+ and pnpm 9 for development.
 
 ```bash
 git clone https://github.com/oj-labs-hq/oj-labs.git

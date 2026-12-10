@@ -25,4 +25,4 @@ Yes. It has no Node.js dependencies, which is how the playground works. Authoriz
 BullMQ on Redis. The adapter interface is designed for others; contributions are welcome.
 
 **Which Node.js versions are supported?**
-Node.js 22 and newer (the current LTS lines are 22 and 24). MigrateGuard's SQLite inspection uses the built-in `node:sqlite`, available from Node 22.5.
+Node.js 22.12 and newer (the current LTS lines are 22, 24 and 26). MigrateGuard's SQLite inspection uses the built-in `node:sqlite`, available from Node 22.5.

@@ -1,4 +1,4 @@
-import { bench, describe } from "vitest";
+import { test } from "vitest";
 import { analyzeMigrations } from "../src/core/analyzer.js";
 import type { MigrationFile } from "../src/core/types.js";
 
@@ -26,12 +26,8 @@ const migrations: MigrationFile[] = Array.from({ length: 500 }, (_, i) => {
   };
 });
 
-describe("MigrateGuard analysis throughput", () => {
-  bench(
-    "analyse 500 migrations (~5k statements)",
-    async () => {
-      await analyzeMigrations({ dialect: "postgres", migrations });
-    },
-    { iterations: 5 },
-  );
+test("MigrateGuard analysis throughput", async ({ bench }) => {
+  await bench("analyse 500 migrations (~5k statements)", async () => {
+    await analyzeMigrations({ dialect: "postgres", migrations });
+  }).run({ iterations: 5 });
 });
