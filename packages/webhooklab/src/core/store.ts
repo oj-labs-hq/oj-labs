@@ -19,9 +19,19 @@ export interface RetentionPolicy {
   maxAgeHours: number;
 }
 
-/** Sortable, unique ids: evt_<time base36><random>. Newer ids sort after older ones. */
+let lastIdTime = 0;
+
+/**
+ * Sortable, unique ids: evt_<time base36><random>. Within a process, each id sorts strictly
+ * after the previous one: when the clock hasn't advanced (or went backwards), the time part is
+ * bumped one past the last id's, so ids made in the same millisecond keep creation order instead
+ * of sorting by their random suffix. The time part is a logical clock that can run slightly ahead
+ * of the wall clock under bursts; nothing reads time from it (age retention uses receivedAt).
+ */
 export function newEventId(now = Date.now()): string {
-  return `evt_${now.toString(36).padStart(9, "0")}${randomBytes(5).toString("hex")}`;
+  const time = now > lastIdTime ? now : lastIdTime + 1;
+  lastIdTime = time;
+  return `evt_${time.toString(36).padStart(9, "0")}${randomBytes(5).toString("hex")}`;
 }
 
 const ID_RE = /^evt_[0-9a-z]{9,}[0-9a-f]{10}$/;
