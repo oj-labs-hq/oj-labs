@@ -43,17 +43,17 @@ Error codes are stable; messages may improve over time. CLIs print the code in b
 
 ## QueueLens
 
-| Code                                     | Meaning                             | HTTP |
-| ---------------------------------------- | ----------------------------------- | ---- |
-| `QL_CONFIG_INVALID`, `QL_CONFIG_EXISTS`  | Configuration problems              |      |
-| `QL_REDIS_URL_MISSING`                   | No Redis URL for an app             |      |
-| `QL_REDIS_UNAVAILABLE`                   | Could not connect at startup        |      |
-| `QL_BACKEND_UNAVAILABLE`                 | Redis error during a request        | 503  |
-| `QL_APP_NOT_FOUND`, `QL_QUEUE_NOT_FOUND` | Unknown app or queue                | 404  |
-| `QL_UNSUPPORTED`                         | Action not supported by the adapter | 501  |
-| `QL_DRIVER_MISSING`                      | `bullmq` / `pg` not installed       |      |
-| `QL_METRICS_DB_MISSING`                  | Metrics database variable not set   |      |
-| `QL_TOKEN_MISSING`                       | Remote CLI command without a token  |      |
+| Code                                     | Meaning                                   | HTTP |
+| ---------------------------------------- | ----------------------------------------- | ---- |
+| `QL_CONFIG_INVALID`, `QL_CONFIG_EXISTS`  | Configuration problems                    |      |
+| `QL_REDIS_URL_MISSING`                   | No Redis URL for an app                   |      |
+| `QL_REDIS_UNAVAILABLE`                   | Could not connect at startup              |      |
+| `QL_BACKEND_UNAVAILABLE`                 | Redis error during a request              | 503  |
+| `QL_APP_NOT_FOUND`, `QL_QUEUE_NOT_FOUND` | Unknown app or queue                      | 404  |
+| `QL_UNSUPPORTED`                         | Action not supported by the adapter       | 501  |
+| `QL_DRIVER_MISSING`                      | `bullmq` / `ioredis` / `pg` not installed |      |
+| `QL_METRICS_DB_MISSING`                  | Metrics database variable not set         |      |
+| `QL_TOKEN_MISSING`                       | Remote CLI command without a token        |      |
 
 ## Project Doctor
 
