@@ -264,13 +264,12 @@ export class BullMQAdapter implements QueueAdapter {
   }
 
   /**
-   * A job's state in QueueLens terms. BullMQ 6 reports a job in a paused queue as "waiting";
-   * QueueLens calls it "paused" on every major, as BullMQ 5 does.
+   * A job's state in QueueLens terms. BullMQ 6, and recent BullMQ 5 releases, report a job in
+   * a paused queue as "waiting"; QueueLens calls it "paused" on every version.
    */
   private async state(job: BullJob, queue: string): Promise<JobState | "unknown"> {
     const state: string = await job.getState();
-    if (state === "waiting" && !this.pausedState && (await this.queue(queue).isPaused()))
-      return "paused";
+    if (state === "waiting" && (await this.queue(queue).isPaused())) return "paused";
     return (JOB_STATES as readonly string[]).includes(state) ? (state as JobState) : "unknown";
   }
 
