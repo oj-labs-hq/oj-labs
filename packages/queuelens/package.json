@@ -53,8 +53,8 @@
     "zod": "^4.6.6"
   },
   "peerDependencies": {
-    "bullmq": "^5.0.0",
-    "ioredis": "^5.4.0",
+    "bullmq": "^5.0.0 || ^6.0.0",
+    "ioredis": "^5.4.0 || ^6.0.0",
     "pg": "^8.13.0"
   },
   "peerDependenciesMeta": {
@@ -76,8 +76,8 @@
     "@types/react-dom": "^18.3.5",
     "@types/ws": "^8.5.13",
     "@vitejs/plugin-react": "^4.3.4",
-    "bullmq": "^5.34.4",
-    "ioredis": "^5.4.2",
+    "bullmq": "^6.7.13",
+    "ioredis": "^6.1.1",
     "pg": "^8.13.1",
     "playwright-core": "^1.49.1",
     "react": "^18.3.1",

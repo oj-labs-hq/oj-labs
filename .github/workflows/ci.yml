@@ -82,7 +82,37 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Adapter and end-to-end tests against real services
+        env:
+          EXPECT_BULLMQ_MAJOR: "6"
         run: pnpm turbo run test --filter=@oj-labs/migrateguard --filter=@oj-labs/queuelens --filter=@oj-labs/example-queue-integration --filter=@oj-labs/example-mysql --filter=@oj-labs/example-postgres
+
+  integration-bullmq-5:
+    name: Integration (Redis, BullMQ 5)
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7.4-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
+    env:
+      REDIS_URL: redis://localhost:6379
+      EXPECT_BULLMQ_MAJOR: "5"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # QueueLens's peer range is `^5.0.0 || ^6.0.0`; the lockfile pins 6, so swap in 5 here.
+      - name: Install BullMQ 5 and ioredis 5
+        run: |
+          pnpm --filter @oj-labs/queuelens add -D bullmq@^5.34.4 ioredis@^5.4.2
+          pnpm --filter @oj-labs/example-queue-integration add bullmq@^5.34.4 ioredis@^5.4.2
+      - run: pnpm build
+      - name: QueueLens tests against BullMQ 5 on real Redis
+        run: pnpm turbo run test --filter=@oj-labs/queuelens --filter=@oj-labs/example-queue-integration
 
   docs:
     name: Documentation

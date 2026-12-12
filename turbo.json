@@ -13,7 +13,7 @@
     "test": {
       "dependsOn": ["^build", "build"],
       "outputs": [],
-      "env": ["REDIS_URL", "DATABASE_URL", "MYSQL_URL", "OJ_BROWSER_PATH"]
+      "env": ["REDIS_URL", "DATABASE_URL", "MYSQL_URL", "OJ_BROWSER_PATH", "EXPECT_BULLMQ_MAJOR"]
     },
     "dev": {
       "cache": false,

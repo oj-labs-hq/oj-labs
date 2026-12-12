@@ -25,12 +25,14 @@ PermissionKit has no runtime dependencies and ships ESM, CommonJS and TypeScript
 
 Database and queue drivers are optional peer dependencies. Install only what you use:
 
-| Feature                                 | Install                       |
-| --------------------------------------- | ----------------------------- |
-| MigrateGuard live PostgreSQL inspection | `pg`                          |
-| MigrateGuard live MySQL inspection      | `mysql2`                      |
-| QueueLens with BullMQ                   | `bullmq` (includes `ioredis`) |
-| QueueLens persistent metrics            | `pg`                          |
+| Feature                                 | Install                |
+| --------------------------------------- | ---------------------- |
+| MigrateGuard live PostgreSQL inspection | `pg`                   |
+| MigrateGuard live MySQL inspection      | `mysql2`               |
+| QueueLens with BullMQ                   | `bullmq` and `ioredis` |
+| QueueLens persistent metrics            | `pg`                   |
+
+QueueLens supports BullMQ 5 and 6 (`bullmq@^5 || ^6`) with ioredis 5 or 6. BullMQ 5 installs ioredis itself; BullMQ 6 does not, so add it explicitly: `npm install bullmq ioredis`.
 
 ## Docker
 
