@@ -237,7 +237,8 @@ export class MemoryQueueAdapter implements QueueAdapter {
       id: j.id,
       queue: j.queue,
       name: j.name,
-      state: j.state,
+      // Like BullMQ 5, pending jobs of a paused queue are "paused".
+      state: j.state === "waiting" && this.paused.has(j.queue) ? "paused" : j.state,
       attemptsMade: j.attemptsMade,
       maxAttempts: j.maxAttempts,
       createdAt: j.createdAt,
@@ -278,6 +279,12 @@ export class MemoryQueueAdapter implements QueueAdapter {
 
   async listJobs(queue: string, state: JobState, start: number, end: number) {
     this.ensureUp();
+    // Pending jobs are listed under "paused" while the queue is paused, else under "waiting".
+    if (
+      (state === "waiting" || state === "paused") &&
+      (state === "paused") !== this.paused.has(queue)
+    )
+      return [];
     const effective = state === "paused" ? "waiting" : state;
     const list = [...this.jobs.values()]
       .filter((j) => j.queue === queue && j.state === effective)

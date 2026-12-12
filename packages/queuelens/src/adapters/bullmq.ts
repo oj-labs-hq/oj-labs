@@ -30,12 +30,40 @@ export interface BullMQAdapterOptions {
   redactKeys?: string[];
 }
 
+/**
+ * Job states QueueLens asks BullMQ 6 about. BullMQ 6 removed the `paused` job state (jobs in a
+ * paused queue stay in `wait`), so it is only requested from BullMQ 5.
+ */
+const BULLMQ_6_STATES = JOB_STATES.filter((s) => s !== "paused");
+
+/**
+ * BullMQ 5 keeps a `paused` job list; BullMQ 6 does not. BullMQ 6 also removed `Queue#client`,
+ * which every BullMQ 5 queue inherits, so its presence identifies the major version.
+ */
+export function hasPausedJobState(bull: { Queue: { prototype: object } }): boolean {
+  return "client" in bull.Queue.prototype;
+}
+
 async function loadBullMQ(): Promise<BullMQ> {
   try {
     return await import("bullmq");
   } catch {
     throw new OJError("QL_DRIVER_MISSING", "BullMQ support requires the `bullmq` package.", {
       hint: "npm install bullmq",
+    });
+  }
+}
+
+type IORedisConstructor = new (url: string, opts: object) => Redis;
+
+/** BullMQ 6 no longer depends on ioredis, so it must be installed alongside it. */
+async function loadIORedis(): Promise<IORedisConstructor> {
+  try {
+    const mod = (await import("ioredis")) as unknown as { default: IORedisConstructor };
+    return mod.default;
+  } catch {
+    throw new OJError("QL_DRIVER_MISSING", "BullMQ support requires the `ioredis` package.", {
+      hint: "npm install ioredis",
     });
   }
 }
@@ -60,20 +88,24 @@ export class BullMQAdapter implements QueueAdapter {
   };
   private readonly queues = new Map<string, BullQueue>();
   private readonly prefix: string;
+  /** True on BullMQ 5, which has a `paused` job state; false on BullMQ 6. */
+  private readonly pausedState: boolean;
   private constructor(
     private readonly bull: BullMQ,
     private readonly redis: Redis,
     private readonly options: BullMQAdapterOptions,
   ) {
     this.prefix = options.prefix ?? "bull";
+    this.pausedState = hasPausedJobState(bull);
   }
 
   static async connect(options: BullMQAdapterOptions): Promise<BullMQAdapter> {
     const bull = await loadBullMQ();
-    const { default: IORedis } = (await import("ioredis")) as unknown as {
-      default: new (url: string, opts: object) => Redis;
-    };
+    const IORedis = await loadIORedis();
     const redis = new IORedis(options.url, {
+      // ioredis 6 defaults to RESP3; keep the RESP2 replies BullMQ and this adapter were built
+      // against. ioredis 5 only speaks RESP2 and ignores the option.
+      protocol: 2,
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false,
       lazyConnect: true,
@@ -143,9 +175,18 @@ export class BullMQAdapter implements QueueAdapter {
   async getQueue(name: string): Promise<QueueInfo> {
     return this.wrap(async () => {
       const q = this.queue(name);
-      const raw = await q.getJobCounts(...JOB_STATES);
+      const states = this.pausedState ? JOB_STATES : BULLMQ_6_STATES;
+      const [raw, paused, workers] = await Promise.all([
+        q.getJobCounts(...(states as unknown as Parameters<BullQueue["getJobCounts"]>)),
+        q.isPaused(),
+        q.getWorkersCount(),
+      ]);
       const counts = Object.fromEntries(JOB_STATES.map((s) => [s, raw[s] ?? 0])) as QueueCounts;
-      const [paused, workers] = await Promise.all([q.isPaused(), q.getWorkersCount()]);
+      // QueueLens counts the pending jobs of a paused queue as "paused" on every BullMQ major,
+      // as BullMQ 5 does. BullMQ 6 keeps them in "waiting".
+      const pending = counts.waiting + counts.paused;
+      counts.waiting = paused ? 0 : pending;
+      counts.paused = paused ? pending : 0;
       return { name, counts, paused, workers };
     });
   }
@@ -175,8 +216,16 @@ export class BullMQAdapter implements QueueAdapter {
     end: number,
   ): Promise<JobSummary[]> {
     return this.wrap(async () => {
-      const jobs = await this.queue(queue).getJobs(
-        [state],
+      const q = this.queue(queue);
+      let type: string = state;
+      if (state === "waiting" || state === "paused") {
+        // Match getQueue: pending jobs are listed under "paused" while the queue is paused and
+        // under "waiting" otherwise, whichever list BullMQ keeps them in.
+        if ((state === "paused") !== (await q.isPaused())) return [];
+        type = this.pausedState ? state : "waiting";
+      }
+      const jobs = await q.getJobs(
+        [type as import("bullmq").JobType],
         start,
         end,
         state !== "completed" && state !== "failed",
@@ -190,10 +239,10 @@ export class BullMQAdapter implements QueueAdapter {
       const q = this.queue(queue);
       const job = await q.getJob(id);
       if (!job) return undefined;
-      const [state, logs] = await Promise.all([job.getState(), q.getJobLogs(id, 0, 99)]);
+      const [state, logs] = await Promise.all([this.state(job, queue), q.getJobLogs(id, 0, 99)]);
       const visibility = this.options.visibility ?? "keys";
       return {
-        ...this.summary(job, queue, (state as JobState) ?? "unknown"),
+        ...this.summary(job, queue, state),
         data: applyVisibility(job.data, visibility, this.options.redactKeys),
         dataVisibility: visibility,
         returnValue:
@@ -214,6 +263,17 @@ export class BullMQAdapter implements QueueAdapter {
     });
   }
 
+  /**
+   * A job's state in QueueLens terms. BullMQ 6 reports a job in a paused queue as "waiting";
+   * QueueLens calls it "paused" on every major, as BullMQ 5 does.
+   */
+  private async state(job: BullJob, queue: string): Promise<JobState | "unknown"> {
+    const state: string = await job.getState();
+    if (state === "waiting" && !this.pausedState && (await this.queue(queue).isPaused()))
+      return "paused";
+    return (JOB_STATES as readonly string[]).includes(state) ? (state as JobState) : "unknown";
+  }
+
   /** Runs an action, then re-reads the job so success is only claimed once Redis confirms it. */
   private async act(
     queue: string,
@@ -226,7 +286,7 @@ export class BullMQAdapter implements QueueAdapter {
     return this.wrap(async () => {
       const job = await this.queue(queue).getJob(id);
       if (!job) return { ok: false, state: "missing", message: "Job not found." };
-      const before = await job.getState();
+      const before = await this.state(job, queue);
       if (!allowed.includes(before))
         return {
           ok: false,
@@ -235,7 +295,7 @@ export class BullMQAdapter implements QueueAdapter {
         };
       await action(job);
       const after = await this.queue(queue).getJob(id);
-      const state = after ? await after.getState() : "missing";
+      const state = after ? await this.state(after, queue) : "missing";
       const ok = expect(state);
       return {
         ok,
@@ -253,7 +313,7 @@ export class BullMQAdapter implements QueueAdapter {
       id,
       ["failed"],
       (j) => j.retry("failed"),
-      (s) => ["waiting", "active", "completed", "delayed", "prioritized"].includes(s),
+      (s) => ["waiting", "paused", "active", "completed", "delayed", "prioritized"].includes(s),
       "retry",
     );
   }

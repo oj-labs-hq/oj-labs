@@ -18,6 +18,12 @@ npx @oj-labs/queuelens start --demo
 
 Demo mode runs an in-memory queue with three synthetic workloads (`emails`, `reports`, `webhooks`). It exists only to explore the UI and is labelled "Demo data" in the dashboard.
 
+## BullMQ versions
+
+QueueLens works with BullMQ 5 and BullMQ 6 and detects the installed major at startup. With BullMQ 6, install `ioredis` next to it (`npm install bullmq ioredis`); BullMQ 6 no longer pulls it in.
+
+BullMQ 6 removed the `paused` job state: jobs in a paused queue stay in `waiting`. QueueLens keeps one meaning on both majors: while a queue is paused, its pending jobs are counted, listed and shown as **paused**, and once it resumes they are **waiting** again. On ioredis 6, which defaults to RESP3, QueueLens connects with `protocol: 2`.
+
 ## Dashboard
 
 - **Overview**: waiting, active, delayed and failed totals, 60-minute throughput and p95 processing time, failure rate, queue table, firing alerts and backend outages.
