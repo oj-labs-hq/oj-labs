@@ -59,14 +59,16 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Open or update the Version Packages PR
-        uses: changesets/action@v1
+        # changesets/action v2 needs @changesets/cli v3. With no pending changesets it skips
+        # the version script (which would exit 1 on CLI v3) and does nothing. It commits the
+        # version bump to changeset-release/main through the GitHub API, not `git push`.
+        uses: changesets/action@v2
         with:
-          # No `publish` input: this job can only open a PR, never publish.
-          version: pnpm changeset version
-          commit: "chore: version packages"
-          title: "chore: version packages"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No `publish-script` input: this job can only open a PR, never publish.
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          version-script: pnpm changeset version
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
 
   publish:
     name: Publish to npm (manual)
