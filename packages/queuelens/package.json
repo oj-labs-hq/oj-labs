@@ -69,20 +69,20 @@
     }
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.2.15",
+    "@electric-sql/pglite": "^0.6.3",
     "@oj-labs/shared": "workspace:*",
     "@types/pg": "^8.11.10",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@types/ws": "^8.5.13",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
     "bullmq": "^6.7.13",
     "ioredis": "^6.1.1",
     "pg": "^8.13.1",
-    "playwright-core": "^1.49.1",
+    "playwright-core": "^1.65.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "vite": "^5.4.11"
+    "vite": "^8.4.2"
   },
   "publishConfig": {
     "access": "public"
