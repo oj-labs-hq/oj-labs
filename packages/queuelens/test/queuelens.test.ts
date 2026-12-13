@@ -1,8 +1,11 @@
+import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { createRequire } from "node:module";
 import type { AddressInfo } from "node:net";
+import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
-import { BullMQAdapter } from "../src/adapters/bullmq.js";
+import { BullMQAdapter, hasPausedJobState } from "../src/adapters/bullmq.js";
 import { MemoryQueueAdapter } from "../src/adapters/memory.js";
 import { AlertManager, type AlertNotification } from "../src/core/alerts.js";
 import { parseConfig } from "../src/core/config.js";
@@ -111,6 +114,29 @@ function contract(
       expect((await adapter.resumeQueue(q)).ok).toBe(true);
     });
 
+    it("reports the pending jobs of a paused queue as paused, and as waiting once resumed", async () => {
+      const { adapter, add } = await setup();
+      const q = `paused-${Date.now()}`;
+      const first = await add(q, "a", {});
+      await add(q, "b", {});
+      expect((await adapter.pauseQueue(q)).ok).toBe(true);
+      const paused = await adapter.getQueue(q);
+      expect(paused).toMatchObject({ paused: true });
+      expect(paused.counts).toMatchObject({ waiting: 0, paused: 2 });
+      expect(await adapter.listJobs(q, "waiting", 0, 10)).toEqual([]);
+      const listed = await adapter.listJobs(q, "paused", 0, 10);
+      expect(listed.map((j) => j.name).sort()).toEqual(["a", "b"]);
+      expect(listed.every((j) => j.state === "paused")).toBe(true);
+      expect(await adapter.getJob(q, first)).toMatchObject({ state: "paused" });
+      expect(await adapter.removeJob(q, first)).toMatchObject({ ok: true });
+      expect((await adapter.resumeQueue(q)).ok).toBe(true);
+      expect((await adapter.getQueue(q)).counts).toMatchObject({ waiting: 1, paused: 0 });
+      expect(await adapter.listJobs(q, "paused", 0, 10)).toEqual([]);
+      expect((await adapter.listJobs(q, "waiting", 0, 10)).map((j) => j.state)).toEqual([
+        "waiting",
+      ]);
+    });
+
     it("hides payload values by default", async () => {
       const { adapter, add } = await setup();
       const q = `payload-${Date.now()}`;
@@ -178,6 +204,26 @@ if (process.env.REDIS_URL) {
     it("requires Redis", () => undefined);
   });
 }
+
+describe("BullMQ version detection", () => {
+  it("knows whether the installed BullMQ has a paused job state (5) or not (6)", async () => {
+    // bullmq's exports map hides package.json, so walk up from its entry point.
+    let dir = dirname(createRequire(import.meta.url).resolve("bullmq"));
+    let pkg: { name?: string; version?: string } = {};
+    while (pkg.name !== "bullmq") {
+      const file = join(dir, "package.json");
+      if (existsSync(file)) pkg = JSON.parse(readFileSync(file, "utf8")) as typeof pkg;
+      if (pkg.name === "bullmq") break;
+      if (dirname(dir) === dir) throw new Error("bullmq package.json not found");
+      dir = dirname(dir);
+    }
+    const version = pkg.version!;
+    const major = Number(version.split(".")[0]);
+    if (process.env.EXPECT_BULLMQ_MAJOR)
+      expect(major).toBe(Number(process.env.EXPECT_BULLMQ_MAJOR));
+    expect(hasPausedJobState(await import("bullmq"))).toBe(major < 6);
+  });
+});
 
 describe("BullMQ connection failures", () => {
   it("fails fast with a clear, credential-free error when Redis is unreachable", async () => {
